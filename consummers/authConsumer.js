@@ -31,6 +31,7 @@ export const consumeAuthEvents = async () => {
       const data = JSON.parse(message.content.toString());
 
       const routingKey = message.fields.routingKey;
+      console.log(data);
 
       let notification;
 
@@ -88,6 +89,8 @@ export const consumeAuthEvents = async () => {
       }
 
       channel.ack(message);
+
+      console.log('success');
     } catch (error) {
       channel.nack(message, false, false);
     }
