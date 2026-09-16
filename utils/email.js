@@ -1,24 +1,21 @@
-import * as SibApiV3Sdk from '@getbrevo/brevo';
+import { BrevoClient } from '@getbrevo/brevo';
+
+const brevo = new BrevoClient({
+  apiKey: process.env.BREVO_API_KEY,
+});
 
 export const sendEmail = async ({ to, subject, html }) => {
   try {
-    let apiInstance = new SibApiV3Sdk.TransactionalEmailsApi();
+    const data = await brevo.transactionalEmails.sendTransacEmail({
+      sender: {
+        name: 'Taiwo Market',
+        email: process.env.EMAIL_USERNAME,
+      },
+      to: [{ email: to }],
+      subject: subject,
+      htmlContent: html,
+    });
 
-    // Configure API key authorization
-    let apiKey = apiInstance.authentications['apiKey'];
-    apiKey.apiKey = process.env.BREVO_API_KEY;
-
-    let sendSmtpEmail = new SibApiV3Sdk.SendSmtpEmail();
-
-    sendSmtpEmail.subject = subject;
-    sendSmtpEmail.htmlContent = html;
-    sendSmtpEmail.sender = {
-      name: 'Taiwo Market',
-      email: process.env.EMAIL_USERNAME,
-    };
-    sendSmtpEmail.to = [{ email: to }];
-
-    const data = await apiInstance.sendTransacEmail(sendSmtpEmail);
     console.log('Brevo Email sent successfully:', data);
     return data;
   } catch (err) {
