@@ -78,17 +78,20 @@ export const consumeAuthEvents = async () => {
           break;
 
         default:
-          return channel.ack(message);
+          channel.ack(message);
+          return;
       }
 
-      if (notification.type === 'welcome') {
+      console.log('success 1', message, notification);
+
+      if (notification) {
         await Notification.create({
           user: data.user,
           ...notification,
         });
       }
 
-      console.log('success', message);
+      console.log('success', message, notification);
 
       channel.ack(message);
     } catch (error) {
