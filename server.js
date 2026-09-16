@@ -15,10 +15,17 @@ const startServer = async () => {
   });
 
   await connectDB();
+  console.log('DB connected');
   await connectRabbitMQ();
+  console.log('connectRabbitMQ connected');
   await consumePaymentEvents();
+  console.log('payment connected');
   await consumeOrderEvents();
+  console.log('order connected');
   await consumeAuthEvents();
+  console.log('auth connected');
+
+  console.log('All connected');
 };
 
 startServer();
