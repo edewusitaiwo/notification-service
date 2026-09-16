@@ -41,7 +41,7 @@ export const consumeAuthEvents = async () => {
           notification = {
             type: 'welcome',
             title: 'Welcome',
-            message: `Welcome, we are happy to have you here.`,
+            message: 'Welcome, we are happy to have you here.',
           };
 
           await sendEmail({
@@ -55,12 +55,12 @@ export const consumeAuthEvents = async () => {
           notification = {
             type: 'password-forgot',
             title: 'Reset Password',
-            message: `A password reset request was received.`,
+            message: 'A password reset request was received.',
           };
 
           await sendEmail({
             to: data.email,
-            subject: `Reset Your Password`,
+            subject: 'Reset Your Password',
             html: forgotPasswordTemplate(data.name, data.resetURL),
           });
           break;
@@ -68,12 +68,12 @@ export const consumeAuthEvents = async () => {
           notification = {
             type: 'password-reset',
             title: 'Password Reset',
-            message: `Your password has been change successfully.`,
+            message: 'Your password has been change successfully.',
           };
 
           await sendEmail({
             to: data.email,
-            subject: `Password Change Successfully`,
+            subject: 'Password Change Successfully',
             html: passwordResetTemplate(data.name),
           });
           break;
