@@ -53,6 +53,7 @@ export const forgotPasswordTemplate = (name, resetURL) => {
 
     <p style="margin-top:25px">
         This link expires in <strong>10 minutes</strong>.
+        ${resetURL}
     </p>
 
     <p>
