@@ -61,7 +61,7 @@ export const consumeAuthEvents = async () => {
           await sendEmail({
             to: data.email,
             subject: 'Reset Your Password',
-            html: forgotPasswordTemplate(data.name, data.resetURL),
+            html: forgotPasswordTemplate(data.name),
           });
           break;
         case 'password.reset':

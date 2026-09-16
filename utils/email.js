@@ -1,30 +1,28 @@
-import nodemailer from 'nodemailer';
-
-const transporter = nodemailer.createTransport({
-  service: 'gmail',
-  host: process.env.EMAIL_HOST,
-  port: process.env.EMAIL_PORT,
-  secure: true,
-  family: 4,
-  auth: {
-    user: process.env.EMAIL_USERNAME,
-    pass: process.env.EMAIL_PASSWORD,
-  },
-});
+import * as SibApiV3Sdk from '@getbrevo/brevo';
 
 export const sendEmail = async ({ to, subject, html }) => {
   try {
-    const info = await transporter.sendMail({
-      from: `Taiwo Market <${process.env.EMAIL_USER}>`,
-      to,
-      subject,
-      html,
-    });
+    let apiInstance = new SibApiV3Sdk.TransactionalEmailsApi();
 
-    console.log('Email sent successfully:', info.messageId);
-    return info;
+    // Configure API key authorization
+    let apiKey = apiInstance.authentications['apiKey'];
+    apiKey.apiKey = process.env.BREVO_API_KEY;
+
+    let sendSmtpEmail = new SibApiV3Sdk.SendSmtpEmail();
+
+    sendSmtpEmail.subject = subject;
+    sendSmtpEmail.htmlContent = html;
+    sendSmtpEmail.sender = {
+      name: 'Taiwo Market',
+      email: process.env.EMAIL_USERNAME,
+    };
+    sendSmtpEmail.to = [{ email: to }];
+
+    const data = await apiInstance.sendTransacEmail(sendSmtpEmail);
+    console.log('Brevo Email sent successfully:', data);
+    return data;
   } catch (err) {
-    console.error('Failed to send email:', err);
+    console.error('Brevo API Failed to send:', err);
     throw err;
   }
 };
