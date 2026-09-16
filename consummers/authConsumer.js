@@ -88,9 +88,9 @@ export const consumeAuthEvents = async () => {
         });
       }
 
-      channel.ack(message);
+      console.log('success', message);
 
-      console.log('success');
+      channel.ack(message);
     } catch (error) {
       channel.nack(message, false, false);
     }
