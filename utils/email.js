@@ -1,18 +1,24 @@
-import nodemailer from 'nodemailer';
+import { Resend } from 'resend';
 
-const transporter = nodemailer.createTransport({
-  service: 'gmail',
-  auth: {
-    user: process.env.EMAIL_USERNAME,
-    pass: process.env.EMAIL_PASSWORD,
-  },
-});
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export const sendEmail = async ({ to, subject, html }) => {
-  await transporter.sendMail({
-    from: `E-Commerce <${process.env.EMAIL_USERNAME}>`,
-    to,
-    subject,
-    html,
-  });
+  try {
+    const { data, error } = await resend.emails.send({
+      from: `Taiwo Market <${process.env.EMAIL_USERNAME}>`,
+      to: [to],
+      subject: subject,
+      html: html,
+    });
+
+    if (error) {
+      console.error('Resend API Error:', error);
+      throw new Error(error.message);
+    }
+
+    return data;
+  } catch (err) {
+    console.error('Failed to send email:', err);
+    throw err;
+  }
 };
