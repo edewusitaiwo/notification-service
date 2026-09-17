@@ -29,6 +29,7 @@ export const consumeAuthEvents = async () => {
 
     try {
       const data = JSON.parse(message.content.toString());
+      console.log(data);
 
       const routingKey = message.fields.routingKey;
 
@@ -83,7 +84,7 @@ export const consumeAuthEvents = async () => {
 
       if (notification) {
         await Notification.create({
-          user: data.user,
+          user: data.user || data._id,
           ...notification,
         });
       }
