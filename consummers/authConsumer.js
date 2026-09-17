@@ -29,10 +29,8 @@ export const consumeAuthEvents = async () => {
 
     try {
       const data = JSON.parse(message.content.toString());
-      console.log(data);
 
       const routingKey = message.fields.routingKey;
-      console.log('1. parsed message, routing key:', routingKey);
 
       let notification;
 
@@ -79,12 +77,10 @@ export const consumeAuthEvents = async () => {
           break;
 
         default:
-          console.log('2 unknown key');
           channel.ack(message);
           return;
       }
 
-      console.log('3 email sent creating in DB');
       if (notification) {
         await Notification.create({
           user: data.user,
@@ -92,7 +88,6 @@ export const consumeAuthEvents = async () => {
         });
       }
 
-      console.log('success', message, notification);
       channel.ack(message);
     } catch (error) {
       console.log(error);
