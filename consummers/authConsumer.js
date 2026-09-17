@@ -29,7 +29,6 @@ export const consumeAuthEvents = async () => {
 
     try {
       const data = JSON.parse(message.content.toString());
-      console.log(data);
 
       const routingKey = message.fields.routingKey;
 
