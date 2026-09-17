@@ -53,7 +53,6 @@ export const forgotPasswordTemplate = (name, resetURL) => {
 
     <p style="margin-top:25px">
         This link expires in <strong>10 minutes</strong>.
-        ${resetURL}
     </p>
 
     <p>
@@ -62,7 +61,7 @@ export const forgotPasswordTemplate = (name, resetURL) => {
 
     <hr>
 
-    <small>E-Commerce Platform Team</small>
+    <small>Taiwo Market Platform Team</small>
 </div>
 `;
 };
@@ -87,7 +86,7 @@ export const passwordResetTemplate = (name) => {
 
     <hr>
 
-    <small>E-Commerce Platform Team</small>
+    <small>Taiwo Market Platform Team</small>
 
 </div>
 `;
@@ -120,7 +119,7 @@ export const paymentSuccessfulTemplate = (name, amount, transactionId) => {
     </table>
 
     <p>
-        Your order is now being processed.
+        Your order will be confirm soon.
     </p>
 
     <p>
@@ -129,7 +128,7 @@ export const paymentSuccessfulTemplate = (name, amount, transactionId) => {
 
     <hr>
 
-    <small>E-Commerce Platform Team</small>
+    <small>Taiwo Market Platform Team</small>
 
 </div>
 `;
