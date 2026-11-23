@@ -93,6 +93,12 @@ export const passwordResetTemplate = (name) => {
 };
 
 export const paymentSuccessfulTemplate = (name, amount, transactionId) => {
+  const currentDate = new Date().toLocaleDateString('en-GB', {
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric'
+  });
+
   return `
 <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:30px">
 
@@ -116,10 +122,15 @@ export const paymentSuccessfulTemplate = (name, amount, transactionId) => {
             <td><strong>Transaction ID:</strong></td>
             <td>${transactionId}</td>
         </tr>
+
+        <tr>
+            <td><strong>Date:</strong></td>
+            <td>${currentDate}</td>
+        </tr>
     </table>
 
     <p>
-        Your order will be confirm soon.
+        Your order will be confirmed soon.
     </p>
 
     <p>
